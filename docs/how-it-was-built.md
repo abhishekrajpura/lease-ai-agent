@@ -51,14 +51,14 @@ The agents refuse more than they guess. The document agent answers only with sen
 
 ## What the numbers are
 
-- 343 automated tests, run on three versions of Node.js on every change.
+- 345 automated tests, run on three versions of Node.js on every change.
 - Scan reading: 98.8% of words right on 44 pages with a known text. Typed pages read well. Handwriting and faint copies don't.
 - Benchmark: three models, 486 answers. See [benchmark.md](benchmark.md).
 
 ## What is not done
 
 - No lawyer has reviewed the Ontario rules. They link to public sources.
-- Only Ontario is covered. [Adding a place](../CONTRIBUTING.md#add-rules-for-another-place) is the most useful thing someone else can do.
+- Only Ontario is covered in full. California has a first rule, on security deposits, added by an outside contributor. [Adding a place](../CONTRIBUTING.md#add-rules-for-another-place) is the most useful thing someone else can do.
 - A real spreadsheet export from Yardi has not been tested, only scanned reports and made-up exports.
 - It has not been tested on Windows.
 - No company has used it on live work yet. If yours wants to try the leasing test on its own agent, [open an issue](https://github.com/abhishekrajpura/lease-ai-agent/issues/new) or see the contact on [my site](https://abhishek1011.lovable.app).
