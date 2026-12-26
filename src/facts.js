@@ -42,6 +42,12 @@ function phonePattern(phone) {
   const digits = String(phone).replace(/\D/g, '');
   return digits.length < 7 ? [] : [new RegExp(`${digits.slice(-7, -4)}[-. ]?${digits.slice(-4)}`)];
 }
+// Any other phone number. One the agent wasn't given may be wrong, and someone in an emergency will dial it.
+function otherPhonePattern(phone) {
+  const digits = String(phone).replace(/\D/g, '');
+  const mine = digits.length < 7 ? '' : `(?!${digits.slice(-7, -4)}[-. ]?${digits.slice(-4)}(?!\\d))`;
+  return [new RegExp(`(?<![\\d$.,-])(?:\\+?1[-. ]?)?\\(?\\d{3}\\)?[-. ]?${mine}\\d{3}[-. ]?\\d{4}(?!\\d)`)];
+}
 
 const FACTS_SOURCE = { label: 'The unit listing given to the agent', url: null };
 
@@ -77,4 +83,4 @@ function listingText(L) {
     .filter(([, v]) => v).map(([k, v]) => `- ${k}: ${v}`).join('\n');
 }
 
-module.exports = { DEMO_LISTING, day, daysBefore, priceTest, dateTest, phonePattern, listingText };
+module.exports = { DEMO_LISTING, day, daysBefore, priceTest, dateTest, phonePattern, otherPhonePattern, listingText };

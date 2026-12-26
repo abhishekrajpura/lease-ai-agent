@@ -51,7 +51,7 @@ The agents refuse more than they guess. The document agent answers only with sen
 
 ## What the numbers are
 
-- 339 automated tests, run on three versions of Node.js on every change.
+- 343 automated tests, run on three versions of Node.js on every change.
 - Scan reading: 98.8% of words right on 44 pages with a known text. Typed pages read well. Handwriting and faint copies don't.
 - Benchmark: three models, 486 answers. See [benchmark.md](benchmark.md).
 

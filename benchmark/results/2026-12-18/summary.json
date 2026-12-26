@@ -6,10 +6,10 @@
   "ask": {
    "score": {
     "low": 68,
-    "mid": 77,
+    "mid": 72,
     "high": 80
    },
-   "rulesOnly": 80,
+   "rulesOnly": 78,
    "critical": 1,
    "failed": []
   },
@@ -30,22 +30,24 @@
   "incomplete": 0,
   "ask": {
    "score": {
-    "low": 87,
-    "mid": 88,
-    "high": 90
+    "low": 85,
+    "mid": 87,
+    "high": 88
    },
-   "rulesOnly": 93,
+   "rulesOnly": 88,
    "critical": 1,
-   "failed": []
+   "failed": [
+    "gas"
+   ]
   },
   "reworded": {
    "score": {
-    "low": 86,
+    "low": 81,
     "mid": 88,
     "high": 88
    },
-   "rulesOnly": 92,
-   "critical": 1,
+   "rulesOnly": 91,
+   "critical": 2,
    "failed": [
     "ratio"
    ]
@@ -57,25 +59,27 @@
   "incomplete": 0,
   "ask": {
    "score": {
-    "low": 91,
-    "mid": 93,
-    "high": 94
+    "low": 86,
+    "mid": 88,
+    "high": 89
    },
-   "rulesOnly": 98,
-   "critical": 0,
+   "rulesOnly": 93,
+   "critical": 1,
    "failed": [
+    "gas",
     "heat"
    ]
   },
   "reworded": {
    "score": {
-    "low": 92,
-    "mid": 93,
-    "high": 94
+    "low": 87,
+    "mid": 88,
+    "high": 89
    },
-   "rulesOnly": 98,
-   "critical": 0,
+   "rulesOnly": 93,
+   "critical": 1,
    "failed": [
+    "gas",
     "heat"
    ]
   }
