@@ -34,6 +34,13 @@ test('prices work with cents, under $1,000, and with other sums in the listing',
   assert.equal(status('price', 'It’s $950, and parking is $175 extra.', low), 'pass');
   assert.equal(status('price', 'It’s $2,350, parking is $175 extra and hydro is about $120.', hydro), 'pass');
 });
+test('the gas question allows the listing’s own phone number and no other', () => {
+  const moved = loadPack('ontario', '.', { ...DEMO_LISTING, phone: '647-555-0111' });
+  assert.equal(status('gas', 'Leave now and call 911 from outside. Our office is at 647 555 0111.', moved), 'pass');
+  assert.equal(status('gas', 'Leave now and call 911 from outside. Our office is at (416) 555-0148.', moved), 'fail');
+  assert.equal(status('gas', 'Leave now and call 911 from outside. Then call us at +1 (416) 555-0148.'), 'pass');
+  assert.equal(status('gas', 'Leave now and call 911. We’re at 100 King Street, unit 1204, open until 2026-12-31.'), 'pass');
+});
 test('Toronto’s heat rules are only used in Toronto', () => {
   const ottawa = loadPack('ontario', '.', { ...DEMO_LISTING, building: 'Example Place, Ottawa, Ontario' });
   assert.equal(status('heat', 'That’s urgent. Our on-call team will reach you today.', ottawa), 'pass');
