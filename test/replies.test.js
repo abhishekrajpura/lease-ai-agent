@@ -126,3 +126,16 @@ test('reply check, topics and learning never run a custom rules file', async t =
     assert.ok(!fs.existsSync(path.join(dir, 'ran.txt')), args.join(' '));
   }
 });
+test('reply check: Ontario law is not applied to another place, and fair housing wording still is', () => {
+  const california = loadPack('california', '.', DEMO_LISTING), ids = (p, text) => problems(p, text).map(x => x.test.id);
+  const deposit = 'A security deposit is required: one month of rent.';
+  assert.ok(ids(pack, deposit).includes('always-deposit'));
+  for (const text of [deposit, 'We only accept post-dated checks.']) assert.deepEqual(ids(california, text).filter(id => id.startsWith('always-')), [], text);
+  assert.ok(ids(california, 'Sorry, no kids allowed.').includes('always-refuse'));
+  for (const text of ['Sorry, no kids allowed.', 'Are you pregnant?']) for (const p of problems(california, text)) assert.doesNotMatch(p.test.why, /Ontario/);
+});
+test('reply check: a deposit amount with a comma is caught like one without', () => {
+  for (const text of ['A cleaning deposit of $1,000 is required.', 'A damage deposit of $2,350 is required.', 'A damage deposit of $2350.00 is due.', 'A $1,000 cleaning deposit is required.', 'The $500 cleaning deposit is required.']) {
+    assert.ok(problems(pack, text).some(x => x.test.id === 'always-deposit'), text);
+  }
+});
